@@ -30,7 +30,7 @@ export default function Home() {
             <div className="profile-banner">
               <div className="banner-chips">
                 <span className="banner-chip">◈ est. 2026</span>
-                <span className="banner-chip">3 channels</span>
+                <span className="banner-chip">4 channels</span>
                 <span className="banner-chip live">● 1 online</span>
               </div>
             </div>
@@ -81,10 +81,11 @@ export default function Home() {
                 <div className="profile-note">
                   <span className="profile-note-k">📌 pinned · server info</span>
                   <p>
-                    Two channels live here right now: <strong>#yapping</strong>
-                    {" "}for music, SCP lore and whatever else I&apos;m deep in, and{" "}
+                    Three channels live here right now: <strong>#yapping</strong>
+                    {" "}for music, SCP lore and whatever else I&apos;m deep in,{" "}
                     <strong>#portfolio</strong>
-                    {" "}for the stuff I&apos;ve actually built. Rail&apos;s on the left,
+                    {" "}for the stuff I&apos;ve actually built, and <strong>#labs</strong>
+                    {" "}for watching it run. Rail&apos;s on the left,
                     roster&apos;s on the right. Still under construction in a couple spots.
                   </p>
                 </div>
@@ -207,6 +208,20 @@ export default function Home() {
                   <span className="nav-card-title">portfolio</span>
                   <span className="nav-card-sub">
                     the stuff I&apos;ve actually built, plus what&apos;s still just an idea
+                  </span>
+                </span>
+                <span className="nav-card-go" aria-hidden>
+                  →
+                </span>
+              </Link>
+            </Reveal>
+            <Reveal delay={0.16} className="nav-card-wide">
+              <Link href="/labs" className="nav-card">
+                <span className="nav-card-hash">#</span>
+                <span className="nav-card-body">
+                  <span className="nav-card-title">labs</span>
+                  <span className="nav-card-sub">
+                    the Minecraft server, the bots and the VMs under them, live
                   </span>
                 </span>
                 <span className="nav-card-go" aria-hidden>

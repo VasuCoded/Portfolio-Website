@@ -19,6 +19,7 @@ const CATEGORIES = [
       { href: "/yapping", label: "yapping" },
       { href: "/photography", label: "photography" },
       { href: "/portfolio", label: "portfolio" },
+      { href: "/labs", label: "labs" },
     ],
   },
 ];

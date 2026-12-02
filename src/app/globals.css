@@ -206,6 +206,7 @@ a:focus-visible, button:focus-visible {
 
 /* --- welcome "more channels" nav cards --- */
 .nav-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nav-card-wide { grid-column: 1 / -1; }
 .nav-card {
   display: flex; align-items: center; gap: 12px; text-decoration: none;
   background: var(--paper); border: 1px solid var(--line); border-radius: 14px;

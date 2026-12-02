@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // optimizer — keeps things simple and reliable, and is plenty fast at these
   // file sizes.
   images: { unoptimized: true },
+  // ssh2 (the #labs feed) has optional native parts; keep it out of the bundle.
+  serverExternalPackages: ["ssh2"],
 };
 
 export default nextConfig;

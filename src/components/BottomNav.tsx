@@ -49,6 +49,15 @@ const TABS = [
       </svg>
     ),
   },
+  {
+    href: "/labs",
+    label: "labs",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M3 13h4l2.5-7 4 12 2.5-5h5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
 ];
 
 export default function BottomNav() {
