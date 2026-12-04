@@ -40,3 +40,33 @@ export function span(seconds: number) {
 export function clock(ts: number) {
   return new Date(ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
 }
+
+/** What each check is called on the page. Order is the order of the overview list. */
+export const NAMES: Record<string, { name: string; what: string; unit?: string }> = {
+  minecraft: { name: "Minecraft server", what: "After Hours SMP", unit: "players" },
+  crafty: { name: "Crafty panel", what: "its control panel" },
+  bridge: { name: "Bridge bot", what: "Minecraft to Discord", unit: "AI calls" },
+  otr: { name: "OTR bot", what: "Off The Record", unit: "AI calls and posts" },
+  "otr-api": { name: "OTR staff API", what: "behind the staff desk" },
+  "bots-vm": { name: "Bots VM", what: "where the bots live" },
+  hunter: { name: "VM hunter", what: "asks Oracle for more" },
+};
+
+export const nameOf = (id: string) => NAMES[id]?.name ?? id;
+
+export function service(d: LabSnapshot, id: string) {
+  return d.services.find((s) => s.id === id);
+}
+
+/** The 24 h window the traces draw. While the monitor is younger than a day, hours it never saw are left out. */
+export function traceWindow(d: LabSnapshot, minSlots = 12) {
+  const n = d.services[0]?.slots.length ?? 0;
+  const firstSeen = Math.max(0, Math.floor((d.watching_since - d.slots_start) / d.slot_s));
+  const from = Math.max(0, Math.min(firstSeen, n - minSlots));
+  return {
+    from,
+    count: n - from,
+    slotTime: (i: number) => d.slots_start + (from + i) * d.slot_s,
+    young: d.now - d.watching_since < 86400,
+  };
+}

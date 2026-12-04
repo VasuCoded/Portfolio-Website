@@ -35,3 +35,38 @@ export function BotIcon() {
     </svg>
   );
 }
+
+/** Two stacked rack units with status lights: the bot host. */
+export function ServerIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect x="3" y="4" width="18" height="7" rx="2" stroke="currentColor" strokeWidth="2" />
+      <rect x="3" y="13" width="18" height="7" rx="2" stroke="currentColor" strokeWidth="2" />
+      <circle cx="7" cy="7.5" r="1.2" fill="currentColor" />
+      <circle cx="7" cy="16.5" r="1.2" fill="currentColor" />
+      <path d="M11 7.5h6M11 16.5h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A lens over a picture: search inside your own photos. */
+export function LensIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect x="3" y="3" width="13" height="11" rx="2" stroke="currentColor" strokeWidth="2" />
+      <path d="M5.5 11.5l3-3 2.5 2.5" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle cx="15.5" cy="15.5" r="4" stroke="currentColor" strokeWidth="2" />
+      <path d="M18.5 18.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** An open book with a question mark: kyunki, "because". */
+export function BookIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M12 6v13.5" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}

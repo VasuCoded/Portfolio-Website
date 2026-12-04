@@ -9,6 +9,8 @@ const POLL_MS = 60000;
 export function useLab() {
   const [data, setData] = useState<LabSnapshot | null>(null);
   const [failed, setFailed] = useState(false);
+  /** When the last snapshot arrived, in epoch seconds. */
+  const [receivedAt, setReceivedAt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -19,6 +21,7 @@ export function useLab() {
         const json = (await res.json()) as LabSnapshot;
         if (!cancelled) {
           setData(json);
+          setReceivedAt(Math.floor(Date.now() / 1000));
           setFailed(false);
         }
       } catch {
@@ -33,5 +36,5 @@ export function useLab() {
     };
   }, []);
 
-  return { data, failed };
+  return { data, failed, receivedAt };
 }
